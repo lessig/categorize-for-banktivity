@@ -7,6 +7,7 @@ llm_cache.json
 logs/
 *.csv
 *.bank8
+backups/
 
 # Local-only notes
 2do-*.html

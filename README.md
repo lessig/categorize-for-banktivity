@@ -9,7 +9,8 @@ Anything it isn't sure about goes to a review page in your browser, where you de
 
 > **Experimental. Back up first.** This tool writes directly to your Banktivity
 > document, through a third-party connector. Before letting it write, make a backup
-> (in Banktivity: File > Back Up). Your first run is always a dry run that changes
+> (in Banktivity: File > Back Up). The tool also copies your document before every
+> write (see Backups below), and your first run is always a dry run that changes
 > nothing.
 
 Not affiliated with or endorsed by IGG Software, the maker of Banktivity.
@@ -94,6 +95,27 @@ Options:
 Banktivity can stay open while the tool reads and you review. When it's time to
 save, the tool asks you to quit Banktivity (the connector won't write to a
 document the app has open), then reopens it when done.
+
+## Backups, and how to go back
+
+Before every real write (a normal run or `--undo`), right after Banktivity has been
+quit, the tool copies your whole Banktivity document to
+`~/Library/Application Support/categorize-for-banktivity/backups/<date time>/`. It keeps the 5 newest and deletes older ones. If the
+backup fails, nothing is written. Dry runs make no backup.
+
+- **For an ordinary mistake, use `--undo`.** It reverses one run inside your live
+  document, so sync is unaffected.
+- **For a disaster:**
+  1. Quit Banktivity.
+  2. Open the backup in Banktivity with File > Open. It opens as a separate
+     document; check it there.
+  3. **Don't** copy a backup over the original document in
+     `~/Library/Group Containers/...`. Banktivity's sync would fight it.
+  4. If the backup must become your synced document again, use Banktivity's own
+     sync settings (see Banktivity's help).
+- **Not yet tested:** opening a backup in the Banktivity app itself. A backup has
+  been checked by reading it with banktivity-mcp, which found the same accounts
+  and transactions as the original.
 
 ## Your data and privacy
 

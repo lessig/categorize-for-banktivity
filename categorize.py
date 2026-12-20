@@ -93,6 +93,25 @@ def wait_for_banktivity_closed():
         input("Quit Banktivity (⌘Q), then press Enter here… ")
     return True
 
+
+def backup_vault(vault):
+    """Copy the whole Banktivity document before anything is written, keeping the last few.
+    Call only after Banktivity has been quit, so the copy is complete and consistent."""
+    src = Path(vault)
+    dest = BACKUP_DIR / datetime.now().strftime("%Y-%m-%d %H-%M-%S") / src.name
+    print(f"Backing up your Banktivity document to {dest.parent} …")
+    try:
+        shutil.copytree(src, dest)
+    except Exception as e:  # noqa: BLE001 - never write without a backup
+        sys.exit(f"Backup failed ({e}). Nothing was written to Banktivity.")
+    for old in sorted(p for p in BACKUP_DIR.iterdir() if p.is_dir())[:-BACKUP_KEEP]:
+        shutil.rmtree(old)
+    return dest
+
+# Before every real write, the whole document is copied here. The newest BACKUP_KEEP are kept.
+BACKUP_DIR = DATA_DIR / "backups"
+BACKUP_KEEP = 5
+
 MODEL = os.environ.get("CATEGORIZER_MODEL", "claude-opus-5")
 THRESHOLD = 0.75
 
@@ -524,6 +543,7 @@ def undo_last_run(bt):
         print("Nothing changed.")
         return
     reopen = wait_for_banktivity_closed()
+    backup_vault(bt.vault)
 
     # The categorizer added one line item (the category, or an account) to a
     # one-line charge. Deleting that line item returns the charge to Uncategorized.
@@ -722,6 +742,7 @@ def run(bt, client, args):
     reopen = False
     if not args.dry_run and any(picks.values()):
         reopen = wait_for_banktivity_closed()
+        backup_vault(bt.vault)
 
     run_id = datetime.now().strftime("%Y-%m-%d %H:%M:%S")   # what --undo uses to find this run
     LOG_DIR.mkdir(exist_ok=True)

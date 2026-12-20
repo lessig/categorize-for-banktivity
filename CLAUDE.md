@@ -40,6 +40,8 @@ See README.md.
 - **Review-page JS:** the page's JavaScript lives inside a Python f-string, so write
   `\\n` there, not `\n`.
 
+- **Backups**: `backup_vault()` copies the whole .bank8 package to `~/Library/Application Support/categorize-for-banktivity/backups/<stamp>/` right after Banktivity is quit and before any write (run and --undo), keeps 5, and exits if the copy fails. Verified 2026-12-20: rotation keeps 5; a backup read through banktivity-mcp matched the live vault (74 accounts, 1803 uncategorized). Restoring is File > Open in Banktivity, never copying over the synced vault. Not yet tested in the app.
+
 ## Files
 
 - `categorize.py`: the whole tool.
