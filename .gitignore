@@ -1,0 +1,19 @@
+# Personal data normally lives in ~/Library/Application Support/categorize-for-banktivity,
+# outside this folder. These lines are a second guard in case it ends up here.
+.env
+config.json
+rules.json
+llm_cache.json
+logs/
+*.csv
+*.bank8
+
+# Local-only notes
+2do-*.html
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store

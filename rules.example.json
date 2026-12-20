@@ -1,0 +1,10 @@
+[
+  {
+    "contains": "Blue Bottle",
+    "category": "E:Food:Coffee"
+  },
+  {
+    "contains": "Shell Oil",
+    "category": "E:Auto:Fuel"
+  }
+]
