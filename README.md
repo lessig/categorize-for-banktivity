@@ -60,7 +60,7 @@ payments are left alone.
 ## Setup
 
 ```bash
-git clone https://github.com/<you>/categorize-for-banktivity.git
+git clone https://github.com/lessig/categorize-for-banktivity.git
 cd categorize-for-banktivity
 bash check_dependencies.sh
 ```
